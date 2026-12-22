@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agora · App do prestador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/prestador.css">
+</head>
+<body>
+<div class="palco">
+  <div class="cel" aria-label="App do prestador">
+    <div class="cel-status"><span id="relogio">--:--</span><span>5G</span></div>
+    <div class="banner" id="banner" hidden></div>
+    <div class="tela" id="tela"></div>
+    <nav class="abas-app" id="abas" aria-label="Seções do app">
+      <button data-secao="ordens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Ordens<span class="bolinha" id="bolinha" hidden></span></button>
+      <button data-secao="minhas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Minhas</button>
+      <button data-secao="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
+    </nav>
+  </div>
+
+  <aside class="lado">
+    <div class="marca"><a class="logo" href="../index.html">agora<i></i></a><span class="tag-demo">Demo</span></div>
+    <h1>App do prestador</h1>
+    <p class="muted">Você está no celular de <b>Carlos Menegatti</b>, da Frio Oeste Climatização. Ele atende <b>Ar-condicionado</b> e <b>Elétrica</b> em <b>Xanxerê</b> e <b>Xaxim</b>, então só recebe ordens dessas categorias e cidades.</p>
+
+    <section class="bloco">
+      <span class="rotulo">Experimente</span>
+      <ul class="dicas">
+        <li><b>OS-0140</b> · aceite e veja os dados do cliente aparecerem.</li>
+        <li><b>OS-0142</b> · recuse: ela some daqui e continua aberta para os outros.</li>
+        <li><b>OS-0141</b> · simula dois prestadores aceitando ao mesmo tempo.</li>
+        <li>Em <b>Minhas</b>, avance o atendimento até concluir.</li>
+      </ul>
+      <div class="acoes">
+        <button class="btn amarelo" id="btn-simular">Simular pedido de cliente</button>
+        <a class="btn contorno" href="../admin/index.html" target="_blank" rel="noopener">Abrir o painel ao lado</a>
+      </div>
+      <p class="legenda">Abra o painel em outra aba: o que você faz aqui aparece lá na hora, e vice-versa.</p>
+    </section>
+
+    <section class="bloco">
+      <span class="rotulo">Regras que o app segue</span>
+      <p>Endereço e telefone do cliente só aparecem depois do aceite. Quem aceitar primeiro fica com a ordem. Uma recusa não fecha a ordem, e quem recusou não a vê de novo.</p>
+    </section>
+
+    <button class="btn-reset" id="btn-reset">Reiniciar demo</button>
+  </aside>
+</div>
+
+<script src="../assets/dados.js"></script>
+<script src="../assets/prestador.js"></script>
+</body>
+</html>

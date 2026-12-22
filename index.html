@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agora · Demo do frontend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .entrada { max-width: 980px; margin: 0 auto; padding: 48px 24px 64px; display: grid; gap: 32px; }
+  .topo { display: flex; align-items: center; gap: 10px; }
+  .intro { display: grid; gap: 10px; max-width: 64ch; }
+  .intro h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; font-stretch: 108%; letter-spacing: -.025em; line-height: 1.05; }
+  .intro p { color: var(--muted); font-size: 16px; }
+  .portas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .porta { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 12px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+  .porta:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .porta h2 { font-size: 22px; font-weight: 800; font-stretch: 105%; }
+  .porta p { color: var(--muted); font-size: 14.5px; }
+  .porta ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
+  .porta .ir { font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+  .icone { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+  .icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fluxo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: passo; }
+  .fluxo li { border-top: 3px solid var(--line); padding-top: 10px; font-size: 13.5px; color: var(--muted); counter-increment: passo; }
+  .fluxo li::before { content: counter(passo); font-family: var(--font-mono); font-size: 12px; color: var(--ink); display: block; }
+  .fluxo li b { color: var(--ink); display: block; font-size: 14.5px; }
+  .fluxo li.aqui { border-color: var(--accent); }
+  .nota { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 720px) {
+    .entrada { padding: 28px 16px 48px; gap: 24px; }
+    .portas { grid-template-columns: minmax(0, 1fr); }
+    .fluxo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="entrada">
+  <div class="topo"><span class="logo">agora<i></i></span><span class="tag-demo">Demo do frontend</span></div>
+
+  <div class="intro">
+    <h1>As duas telas da Agora, para clicar e testar.</h1>
+    <p>Esta demo mostra o app que o prestador usa no celular e o painel em que a operação acompanha tudo. Os dados são fictícios e ficam só no seu navegador.</p>
+  </div>
+
+  <div class="portas">
+    <a class="porta" href="prestador/index.html">
+      <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+      <h2>App do prestador</h2>
+      <p>Para empresas e autônomos (PJ/MEI). Recebe só as ordens da sua categoria e cidade.</p>
+      <ul><li>Notificação de ordem nova</li><li>Aceitar ou recusar com motivo</li><li>Dois prestadores aceitando ao mesmo tempo</li><li>Atendimento até concluir</li></ul>
+      <span class="ir">Abrir o app →</span>
+    </a>
+    <a class="porta" href="admin/index.html">
+      <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg></span>
+      <h2>Painel da operação</h2>
+      <p>Para a equipe da Agora acompanhar pedidos e prestadores no oeste de SC.</p>
+      <ul><li>Indicadores e alertas do dia</li><li>Ordens com histórico completo</li><li>Aprovação de cadastros</li><li>Cobertura por categoria e cidade</li></ul>
+      <span class="ir">Abrir o painel →</span>
+    </a>
+  </div>
+
+  <div>
+    <span class="rotulo">Onde cada tela entra no fluxo</span>
+    <ol class="fluxo" style="margin-top:12px">
+      <li><b>Cliente pede</b>WhatsApp ou Instagram, texto ou áudio</li>
+      <li><b>IA faz a triagem</b>e cria a ordem de serviço</li>
+      <li class="aqui"><b>Prestador aceita</b>no app; o primeiro fica com a ordem</li>
+      <li class="aqui"><b>Operação acompanha</b>no painel</li>
+    </ol>
+  </div>
+
+  <p class="nota">Dica: abra o app e o painel em abas lado a lado. O que você faz em um aparece no outro na hora. A tecnologia final do frontend ainda não foi escolhida; esta demo é HTML, CSS e JavaScript puros.</p>
+</div>
+</body>
+</html>

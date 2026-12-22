@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agora · Painel da operação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/admin.css">
+</head>
+<body>
+<div class="casca">
+  <aside class="menu">
+    <div class="marca"><a class="logo" href="../index.html">agora<i></i></a><span class="tag-demo">Demo</span></div>
+    <nav aria-label="Seções do painel">
+      <a href="#visao" data-rota="visao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>Visão geral</a>
+      <a href="#ordens" data-rota="ordens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Ordens<span class="contador" id="cont-ordens"></span></a>
+      <a href="#prestadores" data-rota="prestadores"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg>Prestadores<span class="contador" id="cont-pend"></span></a>
+      <a href="#cobertura" data-rota="cobertura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0113 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.2"/></svg>Cobertura</a>
+    </nav>
+    <div class="menu-pe">
+      <a class="btn contorno peq" href="../prestador/index.html" target="_blank" rel="noopener">Abrir app do prestador</a>
+      <button class="link-reset" id="btn-reset">Reiniciar demo</button>
+    </div>
+  </aside>
+
+  <div class="principal">
+    <header class="barra">
+      <div>
+        <h1 id="titulo">Visão geral</h1>
+        <p class="muted" id="subtitulo"></p>
+      </div>
+      <button class="btn amarelo" id="btn-simular">Simular pedido de cliente</button>
+    </header>
+    <main id="conteudo"></main>
+  </div>
+</div>
+
+<div class="veu" id="veu" hidden></div>
+<aside class="gaveta" id="gaveta" aria-label="Detalhe da ordem" hidden></aside>
+
+<script src="../assets/dados.js"></script>
+<script src="../assets/admin.js"></script>
+</body>
+</html>

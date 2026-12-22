@@ -1,0 +1,117 @@
+/* Painel da operação: menu lateral + conteúdo; no celular o menu vira barra no topo. */
+.casca { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+
+.menu { background: var(--surface); border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 22px; position: sticky; top: 0; height: 100vh; }
+.menu .marca { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.menu nav { display: grid; gap: 2px; }
+.menu nav a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; text-decoration: none; font-weight: 500; font-size: 14px; color: var(--muted); }
+.menu nav a:hover { background: var(--surface-2); color: var(--ink); }
+.menu nav a[aria-current="page"] { background: var(--surface-2); color: var(--ink); font-weight: 600; }
+.menu nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.contador { margin-left: auto; font-size: 11.5px; font-weight: 700; background: var(--accent); color: var(--accent-ink); border-radius: 99px; padding: 1px 7px; }
+.contador:empty { display: none; }
+.menu-pe { margin-top: auto; display: grid; gap: 8px; }
+.link-reset { border: 0; background: transparent; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+
+.principal { min-width: 0; padding: 24px 32px 56px; display: flex; flex-direction: column; gap: 20px; }
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.barra h1 { font-size: 28px; font-weight: 800; font-stretch: 106%; letter-spacing: -.02em; line-height: 1.1; }
+.barra p { font-size: 14px; }
+
+main { display: flex; flex-direction: column; gap: 20px; }
+.bloco { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.bloco h2 { font-size: 17px; font-weight: 700; font-stretch: 104%; }
+.bloco-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.grade-2 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.legenda { font-size: 12.5px; color: var(--muted); }
+
+/* indicadores */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 2px; }
+.kpi b { font-family: var(--font-display); font-size: 30px; font-weight: 800; font-stretch: 105%; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.kpi span { font-size: 12.5px; color: var(--muted); }
+.kpi small { font-size: 12px; color: var(--muted); }
+.kpi.atencao b { color: var(--warn); }
+
+/* alertas */
+.alertas { display: grid; gap: 8px; }
+.alerta { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--warn-soft); font-size: 13.5px; }
+.alerta.perigo { background: var(--danger-soft); }
+.alerta b { display: block; }
+.alerta button { margin-left: auto; flex: none; }
+
+/* filtros */
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.filtros button { border: 1px solid var(--line); background: transparent; border-radius: 99px; padding: 5px 12px; font-size: 13px; color: var(--muted); }
+.filtros button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.campo-busca { border: 1px solid var(--line); background: var(--bg); border-radius: 9px; padding: 7px 12px; font-size: 14px; min-width: 220px; }
+select.campo-busca { min-width: 0; }
+
+/* tabelas */
+.tab-wrap { overflow-x: auto; margin: 0 -20px; padding: 0 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td.nw { white-space: nowrap; }
+td .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+tbody tr.clicavel { cursor: pointer; }
+tbody tr.clicavel:hover td { background: var(--bg); }
+tr.realce td { animation: realce 2.4s ease-out; }
+@keyframes realce { from { background: var(--accent-soft); } to { background: transparent; } }
+.nome-cel { display: flex; align-items: center; gap: 10px; }
+.nome-cel .avatar { width: 30px; height: 30px; font-size: 12px; }
+.nome-cel small { display: block; color: var(--muted); font-size: 12px; }
+
+/* cadastros pendentes */
+.pend { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); }
+.pend:first-of-type { border-top: 0; padding-top: 0; }
+.pend b { font-size: 14.5px; }
+.pend .linha { font-size: 12.5px; color: var(--muted); }
+.pend .acoes { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+
+/* cobertura */
+.cob td, .cob th { text-align: center; }
+.cob td:first-child, .cob th:first-child { text-align: left; }
+.cob td.n { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.cob td.zero { color: var(--danger); background: var(--danger-soft); }
+.cob td.pouco { color: var(--warn); background: var(--warn-soft); }
+.cob td.bom { color: var(--ok); }
+
+/* gaveta de detalhe */
+.veu { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 30; }
+.gaveta { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--surface); z-index: 31; border-left: 1px solid var(--line); display: flex; flex-direction: column; animation: entra .25s ease-out; }
+@keyframes entra { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+.gaveta-cab { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.gaveta-cab h2 { font-size: 20px; font-weight: 800; line-height: 1.2; margin-top: 6px; }
+.fechar { border: 0; background: var(--surface-2); width: 32px; height: 32px; border-radius: 8px; font-size: 18px; line-height: 1; flex: none; }
+.gaveta-corpo { flex: 1; overflow-y: auto; padding: 18px 20px; display: grid; gap: 18px; align-content: start; }
+.gaveta-pe { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; justify-content: flex-end; }
+.dados { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 12px; margin: 0; font-size: 13.5px; }
+.dados dt { color: var(--muted); }
+.dados dd { margin: 0; font-weight: 500; }
+.linha-tempo { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.linha-tempo li { display: grid; grid-template-columns: 52px 14px minmax(0, 1fr); gap: 10px; font-size: 13.5px; padding-bottom: 14px; position: relative; }
+.linha-tempo .h { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-top: 1px; }
+.linha-tempo .p { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); margin-top: 5px; position: relative; z-index: 1; }
+.linha-tempo li:last-child .p { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.linha-tempo li:not(:last-child)::before { content: ""; position: absolute; left: 66px; top: 12px; bottom: -2px; width: 2px; background: var(--line); }
+
+@media (max-width: 1100px) {
+  .grade-2 { grid-template-columns: minmax(0, 1fr); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .casca { grid-template-columns: minmax(0, 1fr); }
+  .menu { position: sticky; top: 0; z-index: 20; height: auto; flex-direction: column; gap: 10px; padding: 12px 16px 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .menu nav { display: flex; overflow-x: auto; gap: 4px; margin: 0 -16px; padding: 0 16px; }
+  .menu nav a { white-space: nowrap; padding: 7px 10px; }
+  .menu-pe { display: none; }
+  .principal { padding: 18px 16px 40px; }
+  .barra h1 { font-size: 24px; }
+  .bloco { padding: 16px; }
+  .tab-wrap { margin: 0 -16px; padding: 0 16px; }
+  .campo-busca { min-width: 0; flex: 1; }
+  .tab-wrap table:not(.compacta) { min-width: 720px; }
+  .kpi b { font-size: 26px; }
+}
