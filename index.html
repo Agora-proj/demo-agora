@@ -7,151 +7,281 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/base.css">
 <style>
-  .topo { max-width: 1180px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 12px; }
-  .topo nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
-  .topo nav a:not(.btn) { color: var(--muted); text-decoration: none; font-size: 14px; padding: 8px 12px; border-radius: 99px; }
-  .topo nav a:not(.btn):hover { color: var(--ink); background: var(--surface-2); }
+/* Cópia de assets/base.css embutida para a página abrir com estilo mesmo direto do disco.
+   Ao mudar assets/base.css, atualize este bloco também. */
+/* Agora — tokens e componentes compartilhados pelo app do prestador e pelo painel. */
+/* Tema escuro por padrão (quase-preto com leve tom azul, nunca preto puro).
+   O tema claro continua disponível com data-theme="light" no <html>. */
+:root {
+  --bg: #0D1015;
+  --surface: #151920;
+  --surface-2: #1D222B;
+  --ink: #F4F5F7;
+  --muted: #98A1AF;
+  --line: #262C36;
+  --line-forte: #363D49;
+  --frame: #05070A;
+  --accent: #FFC93C;        /* amarelo de sinalização: o "agora" */
+  --accent-ink: #1A1400;
+  --accent-soft: rgba(255, 201, 60, .14);
+  --ok: #4CC584;   --ok-soft: rgba(76, 197, 132, .13);
+  --warn: #E8A83E; --warn-soft: rgba(232, 168, 62, .14);
+  --danger: #F2705F; --danger-soft: rgba(242, 112, 95, .14);
+  --info: #8AA6FF; --info-soft: rgba(138, 166, 255, .14);
+  --sombra: 0 24px 60px -24px rgba(0,0,0,.75);
+  --raio: 14px;
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #E9EBEF; --ink: #14171C; --muted: #5A6270;
+  --line: #DCE0E6; --line-forte: #C5CBD4; --frame: #1B1E24; --accent: #FFC21A; --accent-ink: #1A1400; --accent-soft: #FFF1C2;
+  --ok: #1D7F48; --ok-soft: #DDF1E5; --warn: #A35F00; --warn-soft: #FBEBD2;
+  --danger: #BE3428; --danger-soft: #F8DFDC; --info: #2C56C9; --info-soft: #DFE7FA;
+  --sombra: 0 18px 40px -18px rgba(0,0,0,.3);
+  color-scheme: light;
+}
 
-  /* hero: texto à esquerda e a foto do prestador à direita, sobre o azul da própria imagem */
-  .hero { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
-  .ceu {
-    position: relative; overflow: hidden; border-radius: 24px; border: 1px solid var(--line);
-    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center;
-    background: linear-gradient(180deg, #0C377D 0%, #0B3274 70%, #08307A 100%);
-    isolation: isolate;
-  }
-  .ceu .texto { padding: 72px 24px 64px 56px; display: grid; justify-items: start; min-width: 0; }
-  .ceu h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 550; letter-spacing: -.035em; line-height: 1.04; color: #F6F2E8; max-width: 14ch; }
-  .ceu h1 em { font-style: normal; color: var(--accent); }
-  .ceu .sub { margin-top: 18px; font-size: clamp(16px, 1.7vw, 18px); color: rgba(246, 242, 232, .8); max-width: 46ch; }
-  .ceu .cta { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .ceu .cta .btn { padding: 13px 22px; font-size: 15.5px; }
-  .ceu .cta .btn.vidro { background: rgba(255,255,255,.1); color: #F6F2E8; border-color: rgba(255,255,255,.2); backdrop-filter: blur(8px); }
-  .ceu .cta .btn.vidro:hover { background: rgba(255,255,255,.16); }
-  .ceu .foto { align-self: stretch; display: grid; align-items: end; min-width: 0; }
-  .ceu .foto img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%); }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 550; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.mono { font-family: var(--font-mono); font-size: .86em; letter-spacing: -.01em; }
+.muted { color: var(--muted); }
+.rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+[hidden] { display: none !important; }
 
-  /* print do produto saindo do hero */
-  .vitrine { position: relative; margin-top: 64px; width: 100%; }
-  .janela { background: var(--surface); border: 1px solid var(--line-forte); border-radius: 16px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); text-align: left; overflow: hidden; }
-  .janela-barra { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-  .janela-barra .logo { font-size: 16px; }
-  .janela-barra .migalha { display: flex; gap: 8px; align-items: center; }
-  .janela-barra .migalha b { color: var(--ink); font-weight: 500; }
-  .janela-barra .vivo { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ok); }
-  .janela-barra .vivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px var(--ok-soft); }
-  .linhas { padding: 6px 0 10px; }
-  .linha-os { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 11px 18px; font-size: 14px; border-top: 1px solid var(--line); }
-  .linha-os:first-child { border-top: 0; }
-  .linha-os .mono { color: var(--muted); }
-  .linha-os small { display: block; color: var(--muted); font-size: 12.5px; }
-  .linha-os .quando { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
-  .linha-os.nova { background: linear-gradient(90deg, var(--accent-soft), transparent 70%); }
+/* marca */
+.logo { display: inline-flex; align-items: baseline; gap: 2px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -.04em; text-decoration: none; color: var(--ink); }
+.logo i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 0 3px var(--accent-soft); margin-left: 3px; }
+.tag-demo { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
 
-  .push {
-    position: absolute; right: -20px; top: -40px; width: 290px; text-align: left;
-    background: rgba(22, 26, 33, .92); backdrop-filter: blur(12px); border: 1px solid var(--line-forte);
-    border-radius: 16px; padding: 12px 14px; display: grid; gap: 3px; box-shadow: var(--sombra);
-    animation: flutua 5s ease-in-out infinite;
-  }
-  .push small { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; }
-  .push small i { width: 16px; height: 16px; border-radius: 5px; background: var(--accent); display: inline-block; }
-  .push b { font-size: 14px; font-weight: 600; }
-  .push span { font-size: 13px; color: var(--muted); }
-  @keyframes flutua { 50% { transform: translateY(-6px); } }
+/* botões */
+.btn { border: 1px solid transparent; border-radius: 99px; padding: 10px 18px; font-weight: 600; font-size: 14px; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; white-space: nowrap; }
+.btn.amarelo { background: var(--accent); color: var(--accent-ink); }
+.btn.contorno { background: transparent; color: var(--ink); border-color: var(--line-forte); }
+.btn.contorno:hover { background: var(--surface-2); }
+.btn.suave { background: var(--surface-2); color: var(--ink); }
+.btn.perigo { background: transparent; color: var(--danger); border-color: var(--line-forte); }
+.btn.peq { padding: 6px 12px; font-size: 13px; }
+.btn { transition: transform .12s, filter .12s, background .12s; }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: default; }
 
-  /* seções */
-  .secao { max-width: 1180px; margin: 0 auto; padding: 96px 24px 0; display: grid; gap: 36px; }
-  .secao-cab { display: grid; gap: 12px; max-width: 60ch; }
-  .secao-cab h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; letter-spacing: -.03em; }
-  .secao-cab h2 span { color: var(--muted); }
+/* etiquetas */
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+.chip.urg { background: var(--danger-soft); color: var(--danger); }
+.chip.novo { background: var(--accent); color: var(--accent-ink); }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.st-triagem   { background: var(--info-soft); color: var(--info); }
+.st-aberta    { background: var(--warn-soft); color: var(--warn); }
+.st-aceita    { background: var(--ok-soft); color: var(--ok); }
+.st-andamento { background: var(--ok-soft); color: var(--ok); }
+.st-concluida { background: var(--surface-2); color: var(--muted); }
+.st-expirada, .st-cancelada { background: var(--danger-soft); color: var(--danger); }
+.st-ativo     { background: var(--ok-soft); color: var(--ok); }
+.st-pendente  { background: var(--warn-soft); color: var(--warn); }
+.st-pausado   { background: var(--surface-2); color: var(--muted); }
+
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-forte); display: inline-grid; place-items: center; font-family: var(--font-display); font-weight: 650; font-size: 13px; flex: none; }
+
+/* toast */
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-forte); padding: 11px 16px; border-radius: 12px; font-size: 14px;
+  max-width: calc(100% - 32px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+<style>
+  /* Página de entrada em blocos sólidos: faixa de categorias, hero azul, faixa amarela do app. */
+  :root { --azul: #0C377D; --azul-escuro: #082A63; --azul-claro: #1855CD; }
+  .miolo { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* topo */
+  .topo { background: var(--surface); border-bottom: 3px solid var(--accent); }
+  .topo .miolo { display: flex; align-items: center; gap: 12px; height: 64px; }
+  .topo nav { margin-left: auto; display: flex; gap: 4px; align-items: stretch; height: 100%; }
+  .topo nav a { display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--muted); border-radius: 10px 10px 0 0; margin-bottom: -3px; border: 3px solid transparent; border-bottom: 0; white-space: nowrap; }
+  .topo nav a:hover { color: var(--ink); }
+  .topo nav a[aria-current="page"] { color: var(--ink); border-color: var(--accent); background: var(--bg); }
+
+  /* faixa de categorias */
+  .categorias { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .categorias ul { list-style: none; margin: 0 auto; padding: 18px 24px 20px; max-width: 1180px; display: flex; justify-content: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .categorias a { display: grid; justify-items: center; gap: 8px; width: 120px; padding: 10px 6px; border-radius: 12px; text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 500; text-align: center; line-height: 1.25; }
+  .categorias a:hover { background: var(--surface-2); color: var(--ink); }
+  .categorias a.breve { opacity: .55; pointer-events: none; }
+  .ic { width: 46px; height: 46px; }
+  .ic .fundo { fill: var(--accent); }
+  .ic .traco { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* hero azul sólido */
+  .hero { background: var(--azul); color: #F6F2E8; overflow: hidden; }
+  .hero .miolo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; align-items: end; }
+  .hero .texto { padding: 72px 0; display: grid; gap: 20px; justify-items: start; align-self: center; }
+  .hero h1 { font-size: clamp(34px, 4.8vw, 56px); font-weight: 650; letter-spacing: -.035em; line-height: 1.05; max-width: 15ch; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .sub { font-size: 18px; color: rgba(246, 242, 232, .82); max-width: 46ch; }
+  .pedido { width: 100%; max-width: 520px; display: flex; gap: 8px; background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 10px 0 var(--azul-escuro); }
+  .pedido span { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 12px; color: #5A6270; font-size: 15px; min-width: 0; }
+  .pedido span svg { width: 18px; height: 18px; flex: none; stroke: #5A6270; fill: none; stroke-width: 2; }
+  .pedido .btn { border-radius: 10px; padding: 13px 18px; }
+  .selos { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: rgba(246, 242, 232, .85); }
+  .selos span { display: inline-flex; align-items: center; gap: 8px; }
+  .selos span::before { content: "✓"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 700; }
+  .hero .foto img { display: block; width: 100%; max-width: 460px; height: auto; margin-left: auto; }
+
+  /* seções comuns */
+  .secao { padding: 80px 0; }
+  .secao-cab { display: grid; gap: 10px; max-width: 60ch; margin-bottom: 36px; }
+  .secao-cab h2 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 650; line-height: 1.12; letter-spacing: -.03em; }
   .secao-cab p { color: var(--muted); font-size: 16.5px; }
 
+  /* como funciona */
+  .passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: passo; }
+  .passos li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 8px; align-content: start; counter-increment: passo; color: var(--muted); font-size: 14.5px; }
+  .passos li::before { content: counter(passo); width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); color: var(--ink); font-weight: 700; font-size: 16px; }
+  .passos li.agora::before { background: var(--accent); color: var(--accent-ink); }
+  .passos b { color: var(--ink); font-size: 17px; font-weight: 650; }
+
+  /* duas telas */
   .portas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .porta {
-    position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-    padding: 28px; display: grid; gap: 14px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s;
+  .porta { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 14px; text-decoration: none; color: var(--ink); border-bottom: 4px solid var(--line-forte); transition: border-color .15s, transform .15s; }
+  .porta:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .porta h3 { font-size: 23px; font-weight: 650; }
+  .porta p { color: var(--muted); }
+  .porta ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; }
+  .porta li { display: flex; gap: 10px; }
+  .porta li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+  .porta .ir { font-weight: 600; color: var(--accent); }
+
+  /* faixa amarela do app */
+  .faixa { background: var(--accent); color: var(--accent-ink); overflow-x: clip; }
+  .faixa .miolo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; min-height: 520px; }
+  .faixa .texto { display: grid; gap: 16px; justify-items: start; padding: 64px 0; }
+  .faixa h2 { font-size: clamp(30px, 3.8vw, 42px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+  .faixa p { font-size: 17px; max-width: 42ch; opacity: .85; }
+  .faixa ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15.5px; font-weight: 500; }
+  .faixa li { display: flex; gap: 10px; }
+  .faixa li::before { content: "✓"; font-weight: 800; }
+  .faixa .btn { background: var(--accent-ink); color: var(--accent); padding: 14px 22px; font-size: 15.5px; }
+  .faixa .palco-cel { position: relative; height: 520px; }
+  .faixa .cel {
+    position: absolute; left: 50%; top: -50px; width: 270px; height: 540px; margin-left: -135px;
+    background: #0D1015; border: 9px solid #05070A; border-radius: 38px; transform: rotate(14deg);
+    box-shadow: 30px 40px 0 -10px rgba(26, 20, 0, .18); overflow: hidden; display: grid; align-content: start; gap: 8px; padding: 18px 12px;
   }
-  .porta::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, var(--accent-soft), transparent); opacity: 0; transition: opacity .3s; pointer-events: none; }
-  .porta:hover { border-color: var(--line-forte); transform: translateY(-3px); }
-  .porta:hover::after { opacity: 1; }
-  .porta h3 { font-size: 24px; letter-spacing: -.025em; }
-  .porta p { color: var(--muted); font-size: 15px; }
-  .porta ul { margin: 0; padding: 0; list-style: none; font-size: 14.5px; display: grid; gap: 8px; }
-  .porta li { display: flex; gap: 10px; align-items: baseline; }
-  .porta li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; transform: translateY(-2px); }
-  .porta .ir { font-weight: 500; display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; }
-  .porta .ir span { transition: transform .2s; }
-  .porta:hover .ir span { transform: translateX(4px); }
-  .icone { width: 46px; height: 46px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--line-forte); color: var(--accent); display: grid; place-items: center; }
-  .icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cel .cab-cel { color: #F4F5F7; padding: 4px 4px 8px; }
+  .cel .cab-cel small { display: block; color: #98A1AF; font-size: 11px; }
+  .cel .cab-cel b { font-size: 17px; }
+  .cel .os { background: #151920; border: 1px solid #262C36; border-radius: 12px; padding: 10px; display: grid; gap: 4px; color: #F4F5F7; }
+  .cel .os.nova { border-color: var(--accent); }
+  .cel .os small { color: #98A1AF; font-size: 10.5px; }
+  .cel .os b { font-size: 12.5px; }
+  .cel .os .chip { justify-self: start; font-size: 10px; }
+  .cel .os .acoes { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; margin-top: 4px; }
+  .cel .os .acoes span { border-radius: 99px; text-align: center; font-size: 11px; font-weight: 600; padding: 6px; background: #1D222B; }
+  .cel .os .acoes span.sim { background: var(--accent); color: var(--accent-ink); }
 
-  .fluxo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: passo; }
-  .fluxo li { border: 1px solid var(--line); border-radius: 16px; padding: 20px; font-size: 14px; color: var(--muted); counter-increment: passo; display: grid; gap: 6px; align-content: start; background: var(--surface); }
-  .fluxo li::before { content: "0" counter(passo); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-  .fluxo li b { color: var(--ink); font-size: 16px; font-weight: 600; }
-  .fluxo li.aqui { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 60%); }
-  .fluxo li.aqui::before { color: var(--accent); }
+  /* cidades */
+  .cidades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .cidade { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 2px; }
+  .cidade b { font-size: 17px; font-weight: 650; }
+  .cidade span { color: var(--muted); font-size: 13.5px; }
 
-  .rodape { max-width: 1180px; margin: 96px auto 0; padding: 28px 24px 48px; border-top: 1px solid var(--line); display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+  .rodape { background: var(--surface); border-top: 1px solid var(--line); }
+  .rodape .miolo { padding: 28px 24px 40px; display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
 
-  @media (max-width: 860px) {
-    .topo nav a:not(.btn) { display: none; }
-    .ceu { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
-    .ceu .texto { padding: 48px 20px 32px; }
-    .vitrine { margin-top: 112px; }
-    .push { right: 8px; left: 8px; width: auto; top: -100px; }
-    .linha-os { grid-template-columns: minmax(0, 1fr) auto; }
-    .linha-os .mono, .linha-os .quando { display: none; }
-    .secao { padding: 72px 16px 0; }
-    .portas { grid-template-columns: minmax(0, 1fr); }
-    .fluxo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .rodape { padding: 24px 16px 40px; }
+  @media (max-width: 960px) {
+    .categorias ul { justify-content: flex-start; }
+    .hero .miolo, .faixa .miolo { grid-template-columns: minmax(0, 1fr); }
+    .hero .texto { padding: 48px 0 8px; }
+    .hero .foto img { margin: 0 auto; max-width: 380px; }
+    .faixa .texto { padding: 56px 0 0; }
+    .faixa .palco-cel { height: 480px; }
+    .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cidades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 420px) { .fluxo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .miolo { padding: 0 16px; }
+    .topo nav a { padding: 0 10px; font-size: 13px; }
+    .topo nav a.so-largo, .topo .tag-demo, .topo nav .pre { display: none; }
+    .topo nav a { text-transform: capitalize; }
+    .categorias ul { padding: 12px 16px 14px; }
+    .categorias a { width: 92px; font-size: 12.5px; }
+    .pedido { flex-direction: column; }
+    .pedido span { padding: 10px 12px; }
+    .secao { padding: 56px 0; }
+    .passos, .portas { grid-template-columns: minmax(0, 1fr); }
+    .rodape .miolo { padding: 24px 16px 36px; }
+  }
 </style>
 </head>
 <body>
 <header class="topo">
-  <span class="logo">agora<i></i></span><span class="tag-demo">Demo</span>
-  <nav>
-    <a href="#telas">Telas</a>
-    <a href="#fluxo">Como funciona</a>
-    <a class="btn contorno peq" href="admin/index.html">Painel</a>
-  </nav>
+  <div class="miolo">
+    <span class="logo">agora<i></i></span><span class="tag-demo">Demo</span>
+    <nav aria-label="Entradas">
+      <a href="#" aria-current="page"><span class="pre">Para&nbsp;</span>clientes</a>
+      <a href="prestador/index.html"><span class="pre">Para&nbsp;</span>prestadores</a>
+      <a class="so-largo" href="admin/index.html">Painel</a>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
-  <div class="ceu">
-    <div class="texto">
-    <h1>O serviço certo, <em>agora</em>, no oeste de SC.</h1>
-    <p class="sub">O cliente pede pelo WhatsApp, a IA organiza o pedido e o primeiro prestador da região que aceitar fica com o serviço. Sem leilão, sem pagar para tentar.</p>
-    <div class="cta">
-      <a class="btn" href="prestador/index.html">Abrir o app do prestador →</a>
-      <a class="btn vidro" href="admin/index.html">Ver o painel</a>
-    </div>
+<nav class="categorias" aria-label="Categorias">
+  <ul>
+    <li><a href="#como-funciona">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle class="fundo" cx="31" cy="17" r="9"/><rect class="traco" x="6" y="12" width="36" height="14" rx="3"/><path class="traco" d="M11 21h26M14 31c0 3-2 4-2 6M24 31c0 3-2 4-2 6M34 31c0 3-2 4-2 6"/></svg>
+      Ar-condicionado</a></li>
+    <li><a href="#como-funciona">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle class="fundo" cx="30" cy="30" r="9"/><path class="traco" d="M27 5 13 27h11l-3 16 14-22H24z"/></svg>
+      Elétrica</a></li>
+    <li><a href="#como-funciona">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle class="fundo" cx="17" cy="16" r="9"/><path class="traco" d="M6 14h36v8H6zM6 22h36v8H6zM6 30h36v8H6zM18 14v8M30 22v8M18 30v8"/></svg>
+      Reparos de estrutura</a></li>
+    <li><a href="#como-funciona">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle class="fundo" cx="30" cy="32" r="9"/><path class="traco" d="M8 12h18v6H8zM26 15h6a6 6 0 0 1 6 6v3M38 30c0 3-2 4-2 6a2 2 0 0 0 4 0c0-2-2-3-2-6zM14 18v6"/></svg>
+      Hidráulica</a></li>
+    <li><a class="breve" href="#" aria-disabled="true">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle class="fundo" cx="18" cy="30" r="9"/><path class="traco" d="M10 8h24v10H10zM34 13h5v9H22v6M20 28h4v13h-4z"/></svg>
+      Pintura<br><small>em breve</small></a></li>
+    <li><a class="breve" href="#" aria-disabled="true">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle class="fundo" cx="30" cy="16" r="9"/><path class="traco" d="M8 40 26 22M22 18l8 8M24 10l14 14-5 5-14-14z"/></svg>
+      Marcenaria<br><small>em breve</small></a></li>
+  </ul>
+</nav>
 
-    <div class="vitrine" aria-hidden="true">
-      <div class="push">
-        <small><i></i>Agora · agora mesmo</small>
-        <b>Nova ordem em Xanxerê</b>
-        <span>Ar-condicionado pingando água · OS-0143</span>
+<section class="hero">
+  <div class="miolo">
+    <div class="texto">
+      <h1>O prestador certo, <em>agora</em>, no oeste de SC.</h1>
+      <p class="sub">Mande uma mensagem ou um áudio no WhatsApp contando o problema. A gente avisa os profissionais da sua cidade e o primeiro que aceitar fala com você.</p>
+      <div class="pedido">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>“Meu ar-condicionado está pingando água”</span>
+        <a class="btn amarelo" href="#como-funciona">Ver como funciona</a>
       </div>
-      <div class="janela">
-        <div class="janela-barra">
-          <span class="logo">agora<i></i></span>
-          <span class="migalha">/ <b>Operação</b> / Ordens</span>
-          <span class="vivo">Ao vivo</span>
-        </div>
-        <div class="linhas">
-          <div class="linha-os nova"><span class="mono">OS-0143</span><span>Ar-condicionado pingando água<small>Xanxerê · avisados 3 prestadores</small></span><span class="pill st-aberta">Aberta</span><span class="quando">agora</span></div>
-          <div class="linha-os"><span class="mono">OS-0142</span><span>Tomada esquentando na cozinha<small>Xaxim · Elétrica</small></span><span class="pill st-aceita">Aceita</span><span class="quando">há 12 min</span></div>
-          <div class="linha-os"><span class="mono">OS-0141</span><span>Rachadura na parede do quarto<small>Chapecó · Estrutura</small></span><span class="pill st-andamento">Em andamento</span><span class="quando">há 40 min</span></div>
-        </div>
-      </div>
-    </div>
+      <div class="selos"><span>Sem cadastro para o cliente</span><span>Prestadores aprovados</span><span>Resposta em minutos</span></div>
     </div>
     <div class="foto">
       <img src="assets/img/hero-prestador.webp" width="1414" height="2000" alt="Prestador de serviço sorrindo, de macacão azul e boné, segurando uma chave de fenda, ao lado da lista de serviços: reparos domésticos, melhorias no lar, instalações, manutenção preventiva, soluções externas e de jardim, organização e emergência.">
@@ -159,47 +289,85 @@
   </div>
 </section>
 
-<section class="secao" id="telas">
-  <div class="secao-cab">
-    <span class="rotulo">Duas telas</span>
-    <h2>Um app para quem atende.<br><span>Um painel para quem opera.</span></h2>
-    <p>Os dados são fictícios e ficam só no seu navegador. Abra os dois lado a lado: o que você faz em um aparece no outro na hora.</p>
-  </div>
-  <div class="portas">
-    <a class="porta" href="prestador/index.html">
-      <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-      <h3>App do prestador</h3>
-      <p>Para empresas e autônomos (PJ/MEI). Recebe só as ordens da sua categoria e cidade.</p>
-      <ul><li>Notificação de ordem nova</li><li>Aceitar ou recusar com motivo</li><li>Dois prestadores aceitando ao mesmo tempo</li><li>Atendimento até concluir</li></ul>
-      <span class="ir">Abrir o app <span>→</span></span>
-    </a>
-    <a class="porta" href="admin/index.html">
-      <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg></span>
-      <h3>Painel da operação</h3>
-      <p>Para a equipe da Agora acompanhar pedidos e prestadores no oeste de SC.</p>
-      <ul><li>Indicadores e alertas do dia</li><li>Ordens com histórico completo</li><li>Aprovação de cadastros</li><li>Cobertura por categoria e cidade</li></ul>
-      <span class="ir">Abrir o painel <span>→</span></span>
-    </a>
+<section class="secao" id="como-funciona">
+  <div class="miolo">
+    <div class="secao-cab">
+      <span class="rotulo">Como funciona</span>
+      <h2>Do áudio no WhatsApp ao prestador na sua porta.</h2>
+    </div>
+    <ol class="passos">
+      <li><b>Você pede</b>Pelo WhatsApp ou Instagram, por texto ou áudio. Sem baixar nada.</li>
+      <li><b>A IA organiza</b>Entende o problema, a categoria e a cidade, e cria a ordem de serviço.</li>
+      <li class="agora"><b>O primeiro aceita</b>Os prestadores da região recebem o aviso. Quem aceitar primeiro fica com o serviço.</li>
+      <li><b>Vocês se falam</b>Você recebe uma mensagem conectando você ao prestador.</li>
+    </ol>
   </div>
 </section>
 
-<section class="secao" id="fluxo">
-  <div class="secao-cab">
-    <span class="rotulo">Como funciona</span>
-    <h2>Do áudio no WhatsApp<br><span>ao prestador na porta.</span></h2>
+<section class="faixa">
+  <div class="miolo">
+    <div class="texto">
+      <span class="rotulo" style="color: inherit; opacity: .7">Para prestadores</span>
+      <h2>Receba serviços da sua região direto no celular.</h2>
+      <p>Para empresas e autônomos (PJ/MEI). Você só recebe ordens da sua categoria e da sua cidade.</p>
+      <ul><li>Sem leilão e sem pagar para tentar</li><li>Aceite ou recuse com um toque</li><li>Dados do cliente liberados no aceite</li></ul>
+      <a class="btn" href="prestador/index.html">Abrir o app do prestador →</a>
+    </div>
+    <div class="palco-cel" aria-hidden="true">
+      <div class="cel">
+        <div class="cab-cel"><small>Frio Oeste Climatização</small><b>Olá, Carlos</b></div>
+        <div class="os nova"><span class="chip novo">Nova</span><b>Ar-condicionado pingando água</b><small>Xanxerê · Centro · agora</small><div class="acoes"><span>Recusar</span><span class="sim">Aceitar</span></div></div>
+        <div class="os"><span class="chip">Elétrica</span><b>Disjuntor desarmando toda hora</b><small>Xaxim · Vila Nova · há 29 min</small></div>
+        <div class="os"><span class="chip">Ar-condicionado</span><b>Instalação de split 9.000 BTUs</b><small>Xanxerê · Bortolon · há 44 min</small></div>
+      </div>
+    </div>
   </div>
-  <ol class="fluxo">
-    <li><b>Cliente pede</b>WhatsApp ou Instagram, por texto ou áudio.</li>
-    <li><b>IA faz a triagem</b>Identifica a categoria e cria a ordem de serviço.</li>
-    <li class="aqui"><b>Prestador aceita</b>No app. O primeiro que aceitar fica com a ordem.</li>
-    <li class="aqui"><b>Operação acompanha</b>No painel, com alertas e cobertura por cidade.</li>
-  </ol>
+</section>
+
+<section class="secao">
+  <div class="miolo">
+    <div class="secao-cab">
+      <span class="rotulo">Demo</span>
+      <h2>Teste as duas telas da Agora.</h2>
+      <p>Os dados são fictícios e ficam só no seu navegador. Abra o app e o painel lado a lado: o que você faz em um aparece no outro na hora.</p>
+    </div>
+    <div class="portas">
+      <a class="porta" href="prestador/index.html">
+        <h3>App do prestador</h3>
+        <p>O celular de quem atende.</p>
+        <ul><li>Notificação de ordem nova</li><li>Aceitar ou recusar com motivo</li><li>Dois prestadores aceitando ao mesmo tempo</li><li>Atendimento até concluir</li></ul>
+        <span class="ir">Abrir o app →</span>
+      </a>
+      <a class="porta" href="admin/index.html">
+        <h3>Painel da operação</h3>
+        <p>Para a equipe da Agora acompanhar tudo.</p>
+        <ul><li>Indicadores e alertas do dia</li><li>Ordens com histórico completo</li><li>Aprovação de cadastros</li><li>Cobertura por categoria e cidade</li></ul>
+        <span class="ir">Abrir o painel →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="secao" style="padding-top: 0">
+  <div class="miolo">
+    <div class="secao-cab">
+      <span class="rotulo">Onde atendemos</span>
+      <h2>Começando pelo oeste de Santa Catarina.</h2>
+    </div>
+    <div class="cidades">
+      <div class="cidade"><b>Xanxerê</b><span>Atendendo</span></div>
+      <div class="cidade"><b>Xaxim</b><span>Atendendo</span></div>
+      <div class="cidade"><b>Ponte Serrada</b><span>Atendendo</span></div>
+      <div class="cidade"><b>Chapecó</b><span>Atendendo</span></div>
+    </div>
+  </div>
 </section>
 
 <footer class="rodape">
-  <span>Agora · Xanxerê, Xaxim, Ponte Serrada e Chapecó</span>
-  <span>Demo em HTML, CSS e JavaScript puros. A tecnologia final do frontend ainda não foi escolhida.</span>
+  <div class="miolo">
+    <span>Agora · Xanxerê, Xaxim, Ponte Serrada e Chapecó</span>
+    <span>Demo em HTML, CSS e JavaScript puros. A tecnologia final do frontend ainda não foi escolhida.</span>
+  </div>
 </footer>
-
 </body>
 </html>
