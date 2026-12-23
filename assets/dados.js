@@ -9,9 +9,9 @@
 (function () {
   "use strict";
 
-  const CHAVE = "agora-demo-v1";
+  const CHAVE = "agora-demo-v2";
 
-  const CATEGORIAS = { ar: "Ar-condicionado", ele: "Elétrica", est: "Estrutura", hid: "Hidráulica" };
+  const CATEGORIAS = { ar: "Ar-condicionado", ele: "Elétrica", est: "Estrutura", hid: "Hidráulica", pin: "Pintura", mar: "Marcenaria" };
   const CIDADES = ["Xanxerê", "Xaxim", "Ponte Serrada", "Chapecó"];
   const STATUS = {
     triagem: "Em triagem", aberta: "Aberta", aceita: "Aceita", andamento: "Em atendimento",
@@ -35,7 +35,9 @@
       { id: "pr-07", nome: "Hidro Oeste", tipo: "MEI", doc: "CNPJ 50.•••.•••/0001-02", fone: "(49) 99058-3312", cats: ["hid"], cidades: ["Xanxerê", "Xaxim"], status: "pausado", nota: 4.2, atendimentos: 9, desde: "ago/2026" },
       { id: "pr-08", nome: "Luan Bortolini", tipo: "MEI", doc: "CNPJ 52.•••.•••/0001-08", fone: "(49) 99411-7702", cats: ["ele"], cidades: ["Ponte Serrada"], status: "pendente", enviadoEm: min(180) },
       { id: "pr-09", nome: "Zanella Reparos", tipo: "MEI", doc: "CNPJ 47.•••.•••/0001-52", fone: "(49) 99830-2245", cats: ["est"], cidades: ["Xaxim", "Ponte Serrada"], status: "pendente", enviadoEm: min(420) },
-      { id: "pr-10", nome: "Gelo Sul Climatização Ltda", tipo: "Empresa", doc: "CNPJ 31.•••.•••/0001-90", fone: "(49) 99677-1903", cats: ["ar"], cidades: ["Chapecó", "Ponte Serrada"], status: "pendente", enviadoEm: min(1500) }
+      { id: "pr-10", nome: "Gelo Sul Climatização Ltda", tipo: "Empresa", doc: "CNPJ 31.•••.•••/0001-90", fone: "(49) 99677-1903", cats: ["ar"], cidades: ["Chapecó", "Ponte Serrada"], status: "pendente", enviadoEm: min(1500) },
+      { id: "pr-11", nome: "Cores do Oeste Pinturas", tipo: "MEI", doc: "CNPJ 49.•••.•••/0001-73", fone: "(49) 99234-5518", cats: ["pin"], cidades: ["Xanxerê", "Chapecó"], status: "ativo", nota: 4.8, atendimentos: 15, desde: "jul/2026" },
+      { id: "pr-12", nome: "Marcenaria Dal Pozzo", tipo: "Empresa", doc: "CNPJ 18.•••.•••/0001-56", fone: "(49) 99367-4021", cats: ["mar"], cidades: ["Xaxim", "Xanxerê", "Chapecó"], status: "ativo", nota: 4.9, atendimentos: 41, desde: "nov/2025" }
     ];
 
     const o = (id, dados) => Object.assign({ id, recusas: [], avisados: [], prestadorId: null, historico: [] }, dados);
@@ -47,6 +49,8 @@
       o("OS-0138", { cat: "ar", cidade: "Chapecó", bairro: "Passo dos Fortes", titulo: "Limpeza de 3 splits", desc: "Limpeza preventiva em 3 aparelhos de um escritório.", equip: "3 splits 12.000 BTUs", quando: "Esta semana", status: "aceita", criadaEm: min(160), avisados: ["pr-04"], prestadorId: "pr-04", cliente: { nome: "Contábil Oeste", fone: "(49) 3322-1188", end: "Av. Fernando Machado, 455 · Passo dos Fortes, Chapecó" } }),
       o("OS-0137", { cat: "ele", cidade: "Xanxerê", bairro: "Centro", titulo: "Instalar chuveiro novo", desc: "Chuveiro 7.500 W, precisa trocar a fiação.", equip: "Chuveiro 7.500 W · 220 V", quando: "Hoje", status: "andamento", criadaEm: min(210), avisados: ["pr-01", "pr-03"], prestadorId: "pr-01", cliente: { nome: "Ana Paula F.", fone: "(49) 99934-2201", end: "Rua Rui Barbosa, 77 · Centro, Xanxerê" } }),
       o("OS-0136", { cat: "ele", cidade: "Ponte Serrada", bairro: "Centro", titulo: "Troca de tomadas e interruptores", desc: "", equip: "12 pontos", quando: "Ontem", status: "concluida", criadaEm: min(1400), avisados: ["pr-03"], prestadorId: "pr-03", cliente: { nome: "Irene M.", fone: "(49) 99102-8890", end: "Rua XV de Novembro, 140 · Centro, Ponte Serrada" } }),
+      o("OS-0133", { cat: "mar", cidade: "Xaxim", bairro: "Centro", titulo: "Porta do guarda-roupa caída", desc: "A dobradiça soltou e a porta ficou torta. Guarda-roupa de MDF com 6 portas.", equip: "Guarda-roupa de MDF", quando: "Ontem", status: "concluida", criadaEm: min(3100), avisados: ["pr-12"], prestadorId: "pr-12", cliente: { nome: "Rosane T.", fone: "(49) 99145-3378", end: "Rua Rui Barbosa, 501 · Centro, Xaxim" } }),
+      o("OS-0134", { cat: "pin", cidade: "Chapecó", bairro: "Jardim Itália", titulo: "Pintura de sala e cozinha", desc: "Paredes com mofo perto da janela; precisa tratar antes de pintar.", equip: "Cerca de 60 m² de parede", quando: "Ontem", status: "concluida", criadaEm: min(2900), avisados: ["pr-11"], prestadorId: "pr-11", cliente: { nome: "Juliana M.", fone: "(49) 99188-2045", end: "Rua Guaporé, 615 · Jardim Itália, Chapecó" } }),
       o("OS-0135", { cat: "hid", cidade: "Xaxim", bairro: "Industrial", titulo: "Vazamento no banheiro do galpão", desc: "", equip: "Encanamento PVC", quando: "Ontem", status: "expirada", criadaEm: min(1600), avisados: [], cliente: { nome: "Metalúrgica Xaxim", fone: "(49) 3353-0090", end: "Rod. SC-480, km 3 · Industrial, Xaxim" } })
     ];
     ordens.forEach(x => {
@@ -68,6 +72,8 @@
     { cat: "ele", cidade: "Xanxerê", bairro: "Matinho", titulo: "Tomada da cozinha sem energia", desc: "Duas tomadas da cozinha pararam de funcionar de repente.", equip: "Tomadas 220 V", quando: "Até amanhã", cliente: { nome: "Cláudia B.", fone: "(49) 99701-6634", end: "Rua Ernesto Bertaso, 980 · Matinho, Xanxerê" } },
     { cat: "est", cidade: "Ponte Serrada", bairro: "São Cristóvão", titulo: "Muro caindo depois da chuva", desc: "Parte do muro de divisa cedeu, uns 3 metros.", equip: "Muro de bloco", quando: "Esta semana", cliente: { nome: "Nelson K.", fone: "(49) 99550-1278", end: "Rua São Cristóvão, 300 · Ponte Serrada" } },
     { cat: "ar", cidade: "Xanxerê", bairro: "Tonial", titulo: "Recarga de gás do ar-condicionado", desc: "Ar gelando pouco, última manutenção faz 2 anos.", equip: "Split 9.000 BTUs", quando: "Esta semana", cliente: { nome: "Fernanda L.", fone: "(49) 98833-4710", end: "Rua Tonial, 1440 · Tonial, Xanxerê" } },
+    { cat: "pin", cidade: "Xanxerê", bairro: "Centro", titulo: "Pintar fachada da loja", desc: "Fachada de dois andares, tinta descascando. Precisa de andaime.", equip: "Fachada de alvenaria · 2 andares", quando: "Próxima semana", cliente: { nome: "Loja Bella Moda", fone: "(49) 3433-2210", end: "Rua Coronel Passos Maia, 320 · Centro, Xanxerê" } },
+    { cat: "mar", cidade: "Chapecó", bairro: "Efapi", titulo: "Armário planejado para cozinha", desc: "Quer orçamento de armário aéreo e balcão para uma cozinha de 3 metros.", equip: "Cozinha de 3 m", quando: "Próxima semana", cliente: { nome: "Diego F.", fone: "(49) 98812-6650", end: "Rua Assis Brasil, 87 · Efapi, Chapecó" } },
     { cat: "hid", cidade: "Chapecó", bairro: "Presidente Médici", titulo: "Caixa d'água transbordando", desc: "A boia não fecha e a água sai pelo ladrão.", equip: "Caixa d'água 1.000 L", quando: "Hoje", urgente: true, cliente: { nome: "Lúcia V.", fone: "(49) 99677-5521", end: "Rua Minas Gerais, 233 · Pres. Médici, Chapecó" } }
   ];
 
