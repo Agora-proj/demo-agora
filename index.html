@@ -14,25 +14,28 @@
   .topo nav a:not(.btn) { color: var(--muted); text-decoration: none; font-size: 14px; padding: 8px 12px; border-radius: 99px; }
   .topo nav a:not(.btn):hover { color: var(--ink); background: var(--surface-2); }
 
-  /* hero: cartão grande com a ilustração atrás */
+  /* hero: texto à esquerda e a foto do prestador à direita, sobre o azul da própria imagem */
   .hero { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
   .ceu {
     position: relative; overflow: hidden; border-radius: 24px; border: 1px solid var(--line);
-    min-height: 640px; display: grid; justify-items: center; align-content: start;
-    padding: 96px 24px 0; text-align: center; isolation: isolate;
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center;
+    background: linear-gradient(180deg, #0C377D 0%, #0B3274 70%, #08307A 100%);
+    isolation: isolate;
   }
-  .ceu > svg.paisagem { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-  .ceu h1 { font-size: clamp(36px, 6.2vw, 64px); font-weight: 550; letter-spacing: -.035em; line-height: 1.04; color: #F6F2E8; max-width: 15ch; }
+  .ceu .texto { padding: 72px 24px 64px 56px; display: grid; justify-items: start; min-width: 0; }
+  .ceu h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 550; letter-spacing: -.035em; line-height: 1.04; color: #F6F2E8; max-width: 14ch; }
   .ceu h1 em { font-style: normal; color: var(--accent); }
-  .ceu .sub { margin-top: 18px; font-size: clamp(16px, 2vw, 19px); color: rgba(246, 242, 232, .78); max-width: 52ch; }
-  .ceu .cta { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .ceu .sub { margin-top: 18px; font-size: clamp(16px, 1.7vw, 18px); color: rgba(246, 242, 232, .8); max-width: 46ch; }
+  .ceu .cta { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
   .ceu .cta .btn { padding: 13px 22px; font-size: 15.5px; }
-  .ceu .cta .btn.vidro { background: rgba(255,255,255,.08); color: #F6F2E8; border-color: rgba(255,255,255,.16); backdrop-filter: blur(8px); }
-  .ceu .cta .btn.vidro:hover { background: rgba(255,255,255,.14); }
+  .ceu .cta .btn.vidro { background: rgba(255,255,255,.1); color: #F6F2E8; border-color: rgba(255,255,255,.2); backdrop-filter: blur(8px); }
+  .ceu .cta .btn.vidro:hover { background: rgba(255,255,255,.16); }
+  .ceu .foto { align-self: stretch; display: grid; align-items: end; min-width: 0; }
+  .ceu .foto img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%); }
 
   /* print do produto saindo do hero */
-  .vitrine { position: relative; margin-top: 56px; width: min(920px, 100%); }
-  .janela { background: var(--surface); border: 1px solid var(--line-forte); border-radius: 16px 16px 0 0; border-bottom: 0; box-shadow: 0 -20px 80px -20px rgba(0,0,0,.6); text-align: left; overflow: hidden; }
+  .vitrine { position: relative; margin-top: 64px; width: 100%; }
+  .janela { background: var(--surface); border: 1px solid var(--line-forte); border-radius: 16px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); text-align: left; overflow: hidden; }
   .janela-barra { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   .janela-barra .logo { font-size: 16px; }
   .janela-barra .migalha { display: flex; gap: 8px; align-items: center; }
@@ -48,7 +51,7 @@
   .linha-os.nova { background: linear-gradient(90deg, var(--accent-soft), transparent 70%); }
 
   .push {
-    position: absolute; right: -28px; top: -34px; width: 300px; text-align: left;
+    position: absolute; right: -20px; top: -40px; width: 290px; text-align: left;
     background: rgba(22, 26, 33, .92); backdrop-filter: blur(12px); border: 1px solid var(--line-forte);
     border-radius: 16px; padding: 12px 14px; display: grid; gap: 3px; box-shadow: var(--sombra);
     animation: flutua 5s ease-in-out infinite;
@@ -96,9 +99,10 @@
 
   @media (max-width: 860px) {
     .topo nav a:not(.btn) { display: none; }
-    .ceu { min-height: 0; padding: 64px 16px 0; border-radius: 18px; }
-    .vitrine { margin-top: 104px; }
-    .push { right: 8px; left: 8px; width: auto; top: -84px; }
+    .ceu { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+    .ceu .texto { padding: 48px 20px 32px; }
+    .vitrine { margin-top: 112px; }
+    .push { right: 8px; left: 8px; width: auto; top: -100px; }
     .linha-os { grid-template-columns: minmax(0, 1fr) auto; }
     .linha-os .mono, .linha-os .quando { display: none; }
     .secao { padding: 72px 16px 0; }
@@ -121,46 +125,7 @@
 
 <section class="hero">
   <div class="ceu">
-    <!-- Ilustração própria: fim de tarde no oeste de SC, com coxilhas e araucárias. -->
-    <svg class="paisagem" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="g-ceu" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0B1020"/>
-          <stop offset=".45" stop-color="#18244A"/>
-          <stop offset=".72" stop-color="#3B3456"/>
-          <stop offset=".9" stop-color="#8A5A3C"/>
-          <stop offset="1" stop-color="#C9823F"/>
-        </linearGradient>
-        <radialGradient id="g-sol" cx=".5" cy="1" r=".5">
-          <stop offset="0" stop-color="#FFC93C" stop-opacity=".55"/>
-          <stop offset="1" stop-color="#FFC93C" stop-opacity="0"/>
-        </radialGradient>
-        <symbol id="arau" viewBox="0 0 60 100">
-          <rect x="28" y="30" width="4" height="70"/>
-          <path d="M2 30 Q30 12 58 30 Q50 26 44 30 Q38 22 30 24 Q22 22 16 30 Q10 26 2 30Z"/>
-          <path d="M8 22 Q30 6 52 22 Q44 19 38 22 Q30 15 22 22 Q16 19 8 22Z"/>
-          <path d="M16 14 Q30 3 44 14 Q36 11 30 13 Q24 11 16 14Z"/>
-          <path d="M8 31 L30 28 L52 31 L48 36 L12 36Z"/>
-        </symbol>
-      </defs>
-      <rect width="1200" height="700" fill="url(#g-ceu)"/>
-      <g id="estrelas" fill="#fff"></g>
-      <ellipse cx="600" cy="700" rx="520" ry="260" fill="url(#g-sol)"/>
-      <path d="M0 560 Q180 500 360 540 T720 520 T1080 540 T1200 530 V700 H0Z" fill="#2B2340"/>
-      <g fill="#2B2340">
-        <use href="#arau" x="140" y="440" width="70" height="120"/>
-        <use href="#arau" x="1010" y="430" width="80" height="130"/>
-      </g>
-      <path d="M0 600 Q220 560 420 590 T820 580 T1200 600 V700 H0Z" fill="#1A1729"/>
-      <g fill="#1A1729">
-        <use href="#arau" x="40" y="450" width="110" height="180"/>
-        <use href="#arau" x="250" y="500" width="70" height="110"/>
-        <use href="#arau" x="880" y="480" width="90" height="140"/>
-        <use href="#arau" x="1080" y="430" width="130" height="210"/>
-      </g>
-      <path d="M0 650 Q300 620 600 645 T1200 640 V700 H0Z" fill="#0D1015"/>
-    </svg>
-
+    <div class="texto">
     <h1>O serviço certo, <em>agora</em>, no oeste de SC.</h1>
     <p class="sub">O cliente pede pelo WhatsApp, a IA organiza o pedido e o primeiro prestador da região que aceitar fica com o serviço. Sem leilão, sem pagar para tentar.</p>
     <div class="cta">
@@ -186,6 +151,10 @@
           <div class="linha-os"><span class="mono">OS-0141</span><span>Rachadura na parede do quarto<small>Chapecó · Estrutura</small></span><span class="pill st-andamento">Em andamento</span><span class="quando">há 40 min</span></div>
         </div>
       </div>
+    </div>
+    </div>
+    <div class="foto">
+      <img src="assets/img/hero-prestador.webp" width="1414" height="2000" alt="Prestador de serviço sorrindo, de macacão azul e boné, segurando uma chave de fenda, ao lado da lista de serviços: reparos domésticos, melhorias no lar, instalações, manutenção preventiva, soluções externas e de jardim, organização e emergência.">
     </div>
   </div>
 </section>
@@ -232,20 +201,5 @@
   <span>Demo em HTML, CSS e JavaScript puros. A tecnologia final do frontend ainda não foi escolhida.</span>
 </footer>
 
-<script>
-  // Estrelas decorativas, mais densas no alto do céu.
-  (function () {
-    var g = document.getElementById("estrelas"), ns = "http://www.w3.org/2000/svg", s = 7;
-    function r() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
-    for (var i = 0; i < 110; i++) {
-      var c = document.createElementNS(ns, "circle"), y = Math.pow(r(), 1.8) * 430;
-      c.setAttribute("cx", (r() * 1200).toFixed(1));
-      c.setAttribute("cy", y.toFixed(1));
-      c.setAttribute("r", (r() * 1.1 + .3).toFixed(2));
-      c.setAttribute("opacity", (0.25 + r() * 0.6 * (1 - y / 500)).toFixed(2));
-      g.appendChild(c);
-    }
-  })();
-</script>
 </body>
 </html>
